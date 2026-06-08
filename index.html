@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolsa de Plastico — BolsaPlastic</title>
+  <meta name="description" content="Somos una empresa dedicada a la fabricación de Bolsa de polietileno para la industria y el comercio, con la mas alta calidad y buscando la satisfacción total de nuestros clientes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.6;
+      background: #fff;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.1rem; font-weight: 700; color: #1a1a2e;
+    }
+    .nav-logo img { height: 38px; width: auto; }
+    nav ul {
+      list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    nav ul li a {
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500; color: #4a4a5a;
+      transition: all 0.2s;
+    }
+    nav ul li a:hover { background: #f0f0f5; color: #1a1a2e; }
+    .menu-toggle {
+      display: none; background: none; border: none;
+      font-size: 1.5rem; cursor: pointer; color: #1a1a2e;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(0,20,40,0.75), rgba(0,40,60,0.7)),
+                  url('images/bg.jpg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-logo { max-width: 280px; margin-bottom: 32px; filter: brightness(0) invert(1); }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: 1.1rem; line-height: 1.7;
+      opacity: 0.92;
+      margin-bottom: 32px;
+    }
+    .hero-btn {
+      display: inline-block;
+      background: #fff; color: #1a1a2e;
+      padding: 14px 40px; border-radius: 50px;
+      font-weight: 600; font-size: 1rem;
+      transition: all 0.3s;
+    }
+    .hero-btn:hover { background: #e0e0e8; transform: translateY(-2px); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 24px; }
+    .section-inner {
+      max-width: 1000px; margin: 0 auto;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 48px;
+      color: #1a1a2e;
+    }
+
+    /* About */
+    #quienes-somos { background: #f8f9fc; }
+    .about-text {
+      max-width: 780px; margin: 0 auto;
+      text-align: center;
+      font-size: 1.05rem; color: #4a4a5a;
+    }
+    .about-text p + p { margin-top: 20px; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #edf0f5;
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: #e8f0fe; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.4rem;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 8px; color: #1a1a2e;
+    }
+    .feature-card p {
+      font-size: 0.9rem; color: #6b6b7b;
+    }
+
+    /* ===== CONTACT ===== */
+    #contacto { background: #1a1a2e; color: #fff; }
+    #contacto .section-title { color: #fff; }
+    .contact-intro {
+      text-align: center;
+      font-size: 1.3rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .contact-email {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .contact-email a {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 1.4rem; font-weight: 700;
+      color: #6ab0f7;
+      transition: color 0.2s;
+    }
+    .contact-email a:hover { color: #8fc4ff; }
+    .contact-form {
+      max-width: 520px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%; padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: #6ab0f7; }
+    .contact-form textarea { resize: vertical; min-height: 100px; }
+    .contact-form button {
+      padding: 14px 32px; border: none; border-radius: 50px;
+      background: #6ab0f7; color: #fff;
+      font-weight: 600; font-size: 1rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .contact-form button:hover { background: #4f9be6; }
+    .contact-form .form-msg {
+      text-align: center;
+      font-size: 0.9rem; padding: 10px; border-radius: 8px;
+      display: none;
+    }
+    .contact-form .form-msg.success { display: block; background: rgba(75,200,120,0.15); color: #6ddb8a; }
+    .contact-form .form-msg.error { display: block; background: rgba(255,80,80,0.15); color: #ff6b6b; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f0f1a; color: rgba(255,255,255,0.5);
+      text-align: center; padding: 24px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        position: fixed; top: 64px; left: 0; width: 100%;
+        flex-direction: column; background: #fff; padding: 16px;
+        gap: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        display: none;
+      }
+      nav ul.open { display: flex; }
+      nav ul li a { display: block; padding: 12px 16px; }
+      .hero { min-height: 90vh; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="images/logo.png" alt="BolsaPlastic">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#quienes-somos">Quienes Somos</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="images/logo.png" alt="BolsaPlastic" class="hero-logo">
+      <h1>Calidad y Servicio</h1>
+      <p>
+        Somos una empresa dedicada a la fabricación de Bolsa de polietileno
+        para la industria y el comercio; con la más alta calidad y buscando
+        la satisfacción total de nuestros clientes.
+      </p>
+      <a href="#contacto" class="hero-btn">Contáctanos</a>
+    </div>
+  </section>
+
+  <!-- QUIENES SOMOS -->
+  <section id="quienes-somos">
+    <div class="section-inner">
+      <h2 class="section-title">Quienes Somos</h2>
+      <div class="about-text">
+        <p>
+          Somos una empresa dedicada a la fabricación de Bolsa de polietileno
+          para la industria y el comercio; con la más alta calidad y buscando
+          la satisfacción total de nuestros clientes.
+        </p>
+        <p>
+          Nuestra producción va dirigida a satisfacer las necesidades de nuestros
+          clientes; fabricando la bolsa de acuerdo a las medidas, calibre y
+          especificaciones que requiera.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="section-inner">
+      <h2 class="section-title">Nuestros Productos</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏭</div>
+          <h3>Materiales de Alta Calidad</h3>
+          <p>Trabajamos con polietilenos de la más alta calidad para garantizar la resistencia y durabilidad de cada bolsa.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <h3>Satisfacción Garantizada</h3>
+          <p>Cada pedido se fabrica bajo estrictos controles de calidad para asegurar el mejor resultado.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Atención y Servicio</h3>
+          <p>Te acompañamos desde la cotización hasta la entrega, con asesoría personalizada en cada paso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-inner">
+      <h2 class="section-title">Contacto</h2>
+      <p class="contact-intro">Calidad y Servicio</p>
+      <div class="contact-email">
+        <a href="mailto:ventas@bolsaplastic.com">✉ ventas@bolsaplastic.com</a>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="name" placeholder="Nombre" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="tel" name="phone" placeholder="Teléfono">
+        <textarea name="message" placeholder="Mensaje" required></textarea>
+        <div class="form-msg" id="formMsg"></div>
+        <button type="submit">Enviar Mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 BolsaPlastic &mdash; Fabricación de Bolsa de Polietileno
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('open'));
+    });
+
+    // Contact form handler
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'form-msg';
+      msg.textContent = 'Enviando...';
+      msg.style.display = 'block';
+
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        message: form.message.value
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (res.ok) {
+          msg.className = 'form-msg success';
+          msg.textContent = result.message || 'Mensaje enviado con éxito. Te contactaremos pronto.';
+          form.reset();
+        } else {
+          msg.className = 'form-msg error';
+          msg.textContent = result.error || 'Error al enviar. Intenta de nuevo.';
+        }
+      } catch {
+        msg.className = 'form-msg error';
+        msg.textContent = 'Error de conexión. Verifica tu internet e intenta de nuevo.';
+      }
+    });
+  </script>
+</body>
+</html>
